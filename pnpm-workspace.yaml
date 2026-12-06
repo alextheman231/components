@@ -5,3 +5,6 @@ savePrefix: ""
 minimumReleaseAgeExclude:
   - "@alextheman/*"
   - alex-c-line
+permissions:
+  tsdown:
+    skills: false
