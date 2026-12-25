@@ -20,7 +20,6 @@ export const FileType = {
 export type FileType = ObjectValue<typeof FileType>;
 
 const VisuallyHiddenInput = styled("input")({
-  clip: "rect(0 0 0 0)",
   clipPath: "inset(50%)",
   height: 1,
   overflow: "hidden",
