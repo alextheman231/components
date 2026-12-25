@@ -1,6 +1,6 @@
 {
   "name": "@alextheman/components",
-  "version": "7.12.4",
+  "version": "7.12.5",
   "description": "A package containing common React components used across my projects.",
   "repository": {
     "type": "git",
@@ -153,3 +153,4 @@
     "node": ">=22.0.0"
   }
 }
+
