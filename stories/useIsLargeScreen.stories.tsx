@@ -1,9 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { createTheme, ThemeProvider } from "@mui/material/styles";
 import Typography from "@mui/material/Typography";
 
 import { useIsLargeScreen } from "src/root";
-import { ThemeProvider } from "src/theme";
+import { defaultThemeOptions } from "src/theme";
 
 const meta: Meta = {
   title: "useIsLargeScreen",
@@ -12,6 +13,8 @@ const meta: Meta = {
 export default meta;
 
 type Story = StoryObj<typeof meta>;
+
+const theme = createTheme(defaultThemeOptions);
 
 function Consumer() {
   const isLargeScreen = useIsLargeScreen();
@@ -25,7 +28,7 @@ function Consumer() {
 export const Main: Story = {
   render: () => {
     return (
-      <ThemeProvider>
+      <ThemeProvider theme={theme}>
         <Consumer />
       </ThemeProvider>
     );

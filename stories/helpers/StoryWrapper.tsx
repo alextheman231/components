@@ -5,7 +5,7 @@ import { VersionNumber } from "@alextheman/utility";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 
 import { Page } from "src/root";
-import { defaultThemeOptions, ThemeToggle } from "src/v8/theme";
+import { defaultThemeOptions, ThemeToggle } from "src/theme";
 
 import { name as packageName, version } from "package.json" with { type: "json" };
 
@@ -14,9 +14,9 @@ interface StoryWrapperProps {
   context: StoryContext;
 }
 
-function StoryWrapper({ Story, context }: StoryWrapperProps) {
-  const theme = createTheme(defaultThemeOptions);
+const theme = createTheme(defaultThemeOptions);
 
+function StoryWrapper({ Story, context }: StoryWrapperProps) {
   return (
     <ThemeProvider theme={theme}>
       <Page
