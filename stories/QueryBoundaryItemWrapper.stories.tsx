@@ -2,8 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import type { QueryBoundaryItemWrapperProps } from "src/QueryBoundary";
 
-import { az, normaliseIndents } from "@alextheman/utility";
-import { DataError } from "@alextheman/utility/v6";
+import { az, normaliseIndents, DataError } from "@alextheman/utility";
 import Typography from "@mui/material/Typography";
 import { expect } from "storybook/test";
 import z from "zod";

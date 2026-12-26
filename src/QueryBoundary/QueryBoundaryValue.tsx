@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 import type { QueryBoundaryNullabilityFallbackProps } from "src/QueryBoundary/types/QueryBoundaryNullabilityProps";
 
-import { DataError } from "@alextheman/utility/v6";
+import { DataError } from "@alextheman/utility";
 import Skeleton from "@mui/material/Skeleton";
 import Typography from "@mui/material/Typography";
 

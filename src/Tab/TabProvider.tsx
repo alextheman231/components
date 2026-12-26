@@ -3,7 +3,7 @@ import type { Dispatch, ReactNode, SetStateAction } from "react";
 
 import type { ContextHookOptions } from "src/root";
 
-import { DataError } from "@alextheman/utility/v6";
+import { DataError } from "@alextheman/utility";
 import { createContext, use } from "react";
 
 export interface TabContextValue<TabState extends string = string> {
