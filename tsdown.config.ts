@@ -30,7 +30,6 @@ const config: Array<UserConfig> = [
       "src/snackbar/index.ts",
       "src/Tab/index.ts",
       "src/theme/index.ts",
-      "src/v8/theme/index.ts",
     ],
     ...baseConfig,
   },
