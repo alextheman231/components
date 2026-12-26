@@ -8,7 +8,6 @@ export { default as QueryBoundaryProvider } from "src/QueryBoundary/QueryBoundar
 export { default as QueryBoundaryValue } from "src/QueryBoundary/QueryBoundaryValue";
 
 export * from "src/QueryBoundary/creators";
-export * from "src/QueryBoundary/deprecated";
 
 export type {
   QueryBoundaryDataProps,

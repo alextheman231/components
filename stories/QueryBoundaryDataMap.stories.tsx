@@ -57,14 +57,12 @@ export const Main: Story = {
               </TableRow>
             </TableHead>
             <TableBody>
-              <QueryBoundary.Nullable
+              <QueryBoundary.DataMap
                 nullableFallback={
                   <TableRow>
                     <TableCell colSpan={4}>No data found</TableCell>
                   </TableRow>
                 }
-              />
-              <QueryBoundary.DataMap
                 loadingFallback={<SkeletonRow columns={4} />}
                 itemParser={(input) => {
                   return az.with(demoSchema).parse(input);
