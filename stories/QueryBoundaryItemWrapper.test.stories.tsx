@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import type { QueryBoundaryItemWrapperProps } from "src/QueryBoundary";
 
-import { DataError } from "@alextheman/utility/v6";
+import { DataError } from "@alextheman/utility";
 import { expect } from "storybook/test";
 import { vitest } from "vitest";
 

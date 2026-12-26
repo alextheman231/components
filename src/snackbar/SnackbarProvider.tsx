@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 
 import type { ContextHookOptions } from "src/root/types";
 
-import { DataError } from "@alextheman/utility/v6";
+import { DataError } from "@alextheman/utility";
 import { createContext, use, useState } from "react";
 
 export interface SnackbarProviderProps {

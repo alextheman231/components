@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import type { FileInputListProps } from "src/file";
 
-import { DataError } from "@alextheman/utility/v6";
+import { DataError } from "@alextheman/utility";
 import { useState } from "react";
 import { expect, waitFor, within } from "storybook/test";
 
