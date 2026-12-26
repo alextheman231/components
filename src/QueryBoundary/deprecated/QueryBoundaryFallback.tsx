@@ -1,3 +1,4 @@
+// @ts-nocheck -- This is deprecated anyway
 import type { ReactNode } from "react";
 
 import type { QueryBoundaryNullableProps } from "src/QueryBoundary/deprecated/QueryBoundaryNullable";

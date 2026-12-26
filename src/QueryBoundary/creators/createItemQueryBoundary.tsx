@@ -20,33 +20,28 @@ export interface CreateItemQueryBoundaryParameters<DataType> {
 
 export interface DefaultQueryBoundaryItemComponents<
   DataType,
-> extends DefaultQueryBoundaryComponentsBase {
+> extends DefaultQueryBoundaryComponentsBase<DataType> {
   /**
    * The component responsible for showing the data provided by `createItemQueryBoundary`.
    *
    * @template DataType - The type of data being loaded.
    */
-  Data: (
-    props: Omit<QueryBoundaryDataProps<DataType>, "data" | "isLoading" | "error">,
-  ) => JSX.Element;
+  Data: (props: QueryBoundaryDataProps<DataType>) => JSX.Element;
 }
 
 /** A creator function to create the system of QueryBoundary components with the data treated as a single data item, fully typed throughout. */
-function createItemQueryBoundary<DataType>({
-  query,
-}: CreateItemQueryBoundaryParameters<DataType>): DefaultQueryBoundaryItemComponents<DataType> {
-  const baseComponents = createBaseQueryBoundary({ query });
+function createItemQueryBoundary<DataType>(): DefaultQueryBoundaryItemComponents<DataType> {
+  const baseComponents = createBaseQueryBoundary<DataType>();
 
   return {
     ...baseComponents,
     Data: ({ undefinedFallback, nullFallback, nullableFallback, ...props }) => {
       if (nullableFallback !== undefined) {
-        return <QueryBoundaryData {...query} {...props} nullableFallback={nullableFallback} />;
+        return <QueryBoundaryData {...props} nullableFallback={nullableFallback} />;
       }
       if (undefinedFallback !== undefined || nullFallback !== undefined) {
         return (
           <QueryBoundaryData
-            {...query}
             {...props}
             undefinedFallback={undefinedFallback}
             nullFallback={nullFallback}
@@ -54,7 +49,7 @@ function createItemQueryBoundary<DataType>({
         );
       }
 
-      return <QueryBoundaryData {...query} {...props} />;
+      return <QueryBoundaryData {...props} />;
     },
   };
 }

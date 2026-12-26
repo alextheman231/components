@@ -1,12 +1,14 @@
-import type { JSX, ReactNode } from "react";
+import type { JSX } from "react";
 
 import type { QueryBoundaryFallbackProps } from "src/QueryBoundary/deprecated/QueryBoundaryFallback";
 import type { QueryBoundaryNullableProps } from "src/QueryBoundary/deprecated/QueryBoundaryNullable";
 import type { QueryBoundaryErrorProps } from "src/QueryBoundary/QueryBoundaryError";
+import type { QueryBoundaryProviderProps } from "src/QueryBoundary/QueryBoundaryProvider";
 
 import QueryBoundaryFallback from "src/QueryBoundary/deprecated/QueryBoundaryFallback";
 import QueryBoundaryNullable from "src/QueryBoundary/deprecated/QueryBoundaryNullable";
 import QueryBoundaryError from "src/QueryBoundary/QueryBoundaryError";
+import QueryBoundaryProvider from "src/QueryBoundary/QueryBoundaryProvider";
 
 export interface QueryBase<DataType> {
   /** The current loading status (true if loading, false if not) */
@@ -21,75 +23,63 @@ export interface CreateBaseQueryBoundaryParameters<DataType> {
   query: QueryBase<DataType>;
 }
 
-export interface DefaultQueryBoundaryComponentsBase {
-  /**
-   * Provides the context for the query boundary.
-   *
-   * @deprecated This no longer does anything and can now be removed. All other components in this group can be used without the context present.
-   */
-  Context: (props: { children: ReactNode }) => JSX.Element | null;
+export interface DefaultQueryBoundaryComponentsBase<DataType> {
+  /** Provides the context for the query boundary.*/
+  Context: (props: QueryBoundaryProviderProps<DataType>) => JSX.Element;
   /** The component responsible for showing any errors provided by the boundary creator. */
-  Error: (props: Omit<QueryBoundaryErrorProps, "data" | "isLoading" | "error">) => JSX.Element;
+  Error: (props: QueryBoundaryErrorProps) => JSX.Element;
   /**
    * The component responsible for handling both errors and nullable data from the boundary creator.
    *
    * @deprecated Please use `QueryBoundaryError` and/or the `undefinedFallback`, `nullFallback`, and `nullableFallback` props on the `QueryBoundaryData`, `QueryBoundaryDataMap`, and `QueryBoundaryValue` components instead.
    */
-  Fallback: (
-    props: Omit<QueryBoundaryFallbackProps, "data" | "isLoading" | "error">,
-  ) => JSX.Element;
+  Fallback: (props: QueryBoundaryFallbackProps) => JSX.Element;
   /**
    * The component responsible for handling cases when the data provided by the boundary creator may be missing.
    *
    * @deprecated Please use the `undefinedFallback`, `nullFallback`, and `nullableFallback` props on the `QueryBoundaryData`, `QueryBoundaryDataMap`, and `QueryBoundaryValue` components instead.
    */
-  Nullable: (
-    props: Omit<QueryBoundaryNullableProps, "data" | "isLoading" | "error">,
-  ) => JSX.Element;
+  Nullable: (props: QueryBoundaryNullableProps) => JSX.Element;
 }
 
 /** A creator function to create the base system of QueryBoundary components with the data fully typed throughout. */
-function createBaseQueryBoundary<DataType>({
-  query,
-}: CreateBaseQueryBoundaryParameters<DataType>): DefaultQueryBoundaryComponentsBase {
+function createBaseQueryBoundary<DataType>(): DefaultQueryBoundaryComponentsBase<DataType> {
   return {
-    Context: () => {
-      return null;
+    Context: (props) => {
+      return <QueryBoundaryProvider {...props} />;
     },
     Error: (props) => {
-      return <QueryBoundaryError {...query} {...props} />;
+      return <QueryBoundaryError {...props} />;
     },
     Fallback: ({ undefinedFallback, nullFallback, nullableFallback, ...props }) => {
       if (nullableFallback !== undefined) {
-        return <QueryBoundaryFallback {...query} {...props} nullableFallback={nullableFallback} />;
+        return <QueryBoundaryFallback {...props} nullableFallback={nullableFallback} />;
       }
       if (undefinedFallback !== undefined || nullFallback !== undefined) {
         return (
           <QueryBoundaryFallback
-            {...query}
             {...props}
             undefinedFallback={undefinedFallback}
             nullFallback={nullFallback}
           />
         );
       }
-      return <QueryBoundaryFallback {...query} {...props} />;
+      return <QueryBoundaryFallback {...props} />;
     },
     Nullable: ({ undefinedFallback, nullFallback, nullableFallback, ...props }) => {
       if (nullableFallback !== undefined) {
-        return <QueryBoundaryNullable {...query} {...props} nullableFallback={nullableFallback} />;
+        return <QueryBoundaryNullable {...props} nullableFallback={nullableFallback} />;
       }
       if (undefinedFallback !== undefined || nullFallback !== undefined) {
         return (
           <QueryBoundaryNullable
-            {...query}
             {...props}
             undefinedFallback={undefinedFallback}
             nullFallback={nullFallback}
           />
         );
       }
-      return <QueryBoundaryNullable {...query} {...props} />;
+      return <QueryBoundaryNullable {...props} />;
     },
   };
 }

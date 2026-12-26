@@ -33,16 +33,14 @@ export interface DefaultQueryBoundaryObjectComponents<
    *
    * @throws {DataError} If the data provided by `createObjectQueryBoundary` is not an object, and the `strictlyRequireObject` prop is `true` (it is by default).
    */
-  Value: <Key extends keyof DataType>(
-    props: Omit<QueryBoundaryValueProps<DataType, Key>, "data" | "isLoading" | "error">,
-  ) => JSX.Element;
+  Value: <Key extends keyof DataType>(props: QueryBoundaryValueProps<DataType, Key>) => JSX.Element;
 }
 
 /** A creator function to create the system of QueryBoundary components with the data treated as an object of data items, fully typed throughout. */
-function createObjectQueryBoundary<DataType extends object = Record<PropertyKey, unknown>>({
-  query,
-}: CreateObjectQueryBoundaryParameters<DataType>): DefaultQueryBoundaryObjectComponents<DataType> {
-  const baseComponents = createItemQueryBoundary({ query });
+function createObjectQueryBoundary<
+  DataType extends object = Record<PropertyKey, unknown>,
+>(): DefaultQueryBoundaryObjectComponents<DataType> {
+  const baseComponents = createItemQueryBoundary<DataType>();
 
   return {
     ...baseComponents,
@@ -58,7 +56,6 @@ function createObjectQueryBoundary<DataType extends object = Record<PropertyKey,
         if (nullableFallback !== undefined) {
           return (
             <QueryBoundaryValue
-              {...query}
               valueFormatter={valueFormatter}
               nullableFallback={nullableFallback}
               {...props}
@@ -68,7 +65,6 @@ function createObjectQueryBoundary<DataType extends object = Record<PropertyKey,
         if (undefinedFallback !== undefined || nullFallback !== undefined) {
           return (
             <QueryBoundaryValue
-              {...query}
               valueFormatter={valueFormatter}
               undefinedFallback={undefinedFallback}
               nullFallback={nullFallback}
@@ -76,13 +72,13 @@ function createObjectQueryBoundary<DataType extends object = Record<PropertyKey,
             />
           );
         }
-        return <QueryBoundaryValue {...query} valueFormatter={valueFormatter} {...props} />;
+        return <QueryBoundaryValue valueFormatter={valueFormatter} {...props} />;
       }
 
       if (children !== undefined) {
         if (nullableFallback !== undefined) {
           return (
-            <QueryBoundaryValue {...query} nullableFallback={nullableFallback} {...props}>
+            <QueryBoundaryValue nullableFallback={nullableFallback} {...props}>
               {children}
             </QueryBoundaryValue>
           );
@@ -90,7 +86,6 @@ function createObjectQueryBoundary<DataType extends object = Record<PropertyKey,
         if (undefinedFallback !== undefined || nullFallback !== undefined) {
           return (
             <QueryBoundaryValue
-              {...query}
               undefinedFallback={undefinedFallback}
               nullFallback={nullFallback}
               {...props}
@@ -99,26 +94,21 @@ function createObjectQueryBoundary<DataType extends object = Record<PropertyKey,
             </QueryBoundaryValue>
           );
         }
-        return (
-          <QueryBoundaryValue {...query} {...props}>
-            {children}
-          </QueryBoundaryValue>
-        );
+        return <QueryBoundaryValue {...props}>{children}</QueryBoundaryValue>;
       }
       if (nullableFallback !== undefined) {
-        return <QueryBoundaryValue {...query} nullableFallback={nullableFallback} {...props} />;
+        return <QueryBoundaryValue nullableFallback={nullableFallback} {...props} />;
       }
       if (undefinedFallback !== undefined || nullFallback !== undefined) {
         return (
           <QueryBoundaryValue
-            {...query}
             undefinedFallback={undefinedFallback}
             nullFallback={nullFallback}
             {...props}
           />
         );
       }
-      return <QueryBoundaryValue {...query} {...props} />;
+      return <QueryBoundaryValue {...props} />;
     },
   };
 }

@@ -5,6 +5,8 @@ import type { QueryBoundaryNullabilityFallbackProps } from "src/QueryBoundary/ty
 import CircularProgress from "@mui/material/CircularProgress";
 import Typography from "@mui/material/Typography";
 
+import { useQueryBoundaryContext } from "src/QueryBoundary/QueryBoundaryProvider";
+
 export interface QueryBoundaryDataPropsBase<DataType> {
   /**
    * The elements to show after data has been loaded.
@@ -15,12 +17,6 @@ export interface QueryBoundaryDataPropsBase<DataType> {
   dataParser?: (data: unknown) => NonNullable<DataType>;
   /** The component to show when the data is being fetched. */
   loadingFallback?: ReactNode;
-  /** The current loading status (true if loading, false if not) */
-  isLoading?: boolean;
-  /** The data being loaded. */
-  data?: DataType | null | undefined;
-  /** The error given if the request gave an error. */
-  error?: unknown;
 }
 
 export type QueryBoundaryDataProps<DataType> = QueryBoundaryDataPropsBase<DataType> &
@@ -35,13 +31,12 @@ function QueryBoundaryData<DataType>({
   children,
   dataParser,
   loadingFallback = <CircularProgress />,
-  data,
-  isLoading,
-  error,
   undefinedFallback,
   nullFallback,
   nullableFallback,
 }: QueryBoundaryDataProps<DataType>) {
+  const { data, isLoading, error } = useQueryBoundaryContext<DataType>();
+
   if (error) {
     return null;
   }

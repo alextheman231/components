@@ -6,15 +6,11 @@ import { DataError } from "@alextheman/utility/v6";
 import Skeleton from "@mui/material/Skeleton";
 import Typography from "@mui/material/Typography";
 
+import { useQueryBoundaryContext } from "src/QueryBoundary/QueryBoundaryProvider";
+
 export interface QueryBoundaryValueBaseProps<DataType extends object, Key extends keyof DataType> {
-  /** The current loading status (true if loading, false if not) */
-  isLoading?: boolean;
-  /** The data being loaded. */
-  data?: DataType | null | undefined;
   /** A parser for the data. */
   dataParser?: (data: unknown) => NonNullable<DataType>;
-  /** The error given if the request gave an error. */
-  error?: unknown;
   /** The component to show when the data is being fetched. */
   loadingFallback?: ReactNode;
   /** The name of the key of the value to be rendered. */
@@ -69,9 +65,6 @@ export type QueryBoundaryValueProps<
  * @throws {DataError} If the data provided is not an object, and the `strictlyRequireObject` prop is `true` (it is by default).
  */
 function QueryBoundaryValue<DataType extends object, Key extends keyof DataType>({
-  isLoading,
-  data,
-  error,
   loadingFallback = <Skeleton />,
   propertyName,
   valueFormatter,
@@ -82,6 +75,8 @@ function QueryBoundaryValue<DataType extends object, Key extends keyof DataType>
   nullFallback,
   nullableFallback,
 }: QueryBoundaryValueProps<DataType, Key>) {
+  const { data, isLoading, error } = useQueryBoundaryContext<DataType>();
+
   if (isLoading) {
     return <>{loadingFallback}</>;
   }
