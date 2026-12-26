@@ -14,7 +14,7 @@ export interface TabComponents<TabState extends string = string> {
   /**
    * Provides the context for the tab grouping.
    */
-  Context: (props: TabProviderProps) => JSX.Element;
+  Context: (props: TabProviderProps<TabState>) => JSX.Element;
   /** Takes the tabs provided as the children and renders them in a list. Should be used with the tab context. */
   List: (props: TabListProps) => JSX.Element;
   /**
