@@ -1,13 +1,11 @@
 import type { TabsProps } from "@mui/material/Tabs";
-import type { Dispatch, ReactNode, SetStateAction } from "react";
+import type { ReactNode } from "react";
 
 import Tabs from "@mui/material/Tabs";
 
-export interface TabListProps<TabState extends string = string> extends Omit<TabsProps, "value"> {
-  /** The current tab state. */
-  tab: TabState;
-  /** A function to change the current tab state. */
-  setTab: Dispatch<SetStateAction<TabState>>;
+import { useTabContext } from "src/Tab/TabProvider";
+
+export interface TabListProps extends Omit<TabsProps, "value"> {
   /** The TabItem components to render. */
   children: ReactNode;
 }
@@ -16,10 +14,10 @@ export interface TabListProps<TabState extends string = string> extends Omit<Tab
 function TabList<TabState extends string = string>({
   children,
   onChange,
-  tab,
-  setTab,
   ...tabListProps
-}: TabListProps<TabState>) {
+}: TabListProps) {
+  const { tab, setTab } = useTabContext<TabState>();
+
   return (
     <Tabs
       value={tab}
