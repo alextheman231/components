@@ -41,7 +41,11 @@ export interface ThemeProviderProps {
   themeOptions?: ThemeOptions;
 }
 
-/** Provides information about the current theme mode to its children components. */
+/**
+ * Provides information about the current theme mode to its children components.
+ *
+ * @deprecated Please use `ThemeProvider` from `@mui/material/styles` and pass the `defaultThemeOptions` as the theme prop to that instead.
+ */
 function ThemeProvider({ children, mode: modeProp = "dark", themeOptions }: ThemeProviderProps) {
   const [mode, setMode] = useState<PaletteMode>(modeProp);
 
