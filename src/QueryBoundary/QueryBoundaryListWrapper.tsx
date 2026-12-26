@@ -7,7 +7,13 @@ import createListQueryBoundary from "src/QueryBoundary/creators/createListQueryB
 
 export type QueryBoundaryListWrapperProps<ItemType> = Omit<QueryBoundaryErrorProps, "children"> & {
   errorFallback?: ReactNode | ((error: unknown) => ReactNode);
-} & QueryBoundaryDataMapProps<ItemType>;
+} & QueryBoundaryDataMapProps<ItemType> & {
+    data: Array<ItemType>;
+    isLoading: boolean;
+    error: unknown;
+  };
+
+const QueryBoundary = createListQueryBoundary<any>();
 
 /**
  * An in-line component that handles an array of data provided by `QueryBoundaryProvider`.
@@ -24,13 +30,11 @@ function QueryBoundaryListWrapper<ItemType>({
   data,
   ...queryBoundaryDataMapProps
 }: QueryBoundaryListWrapperProps<ItemType>) {
-  const QueryBoundary = createListQueryBoundary({ query: { isLoading, error, data } });
-
   return (
-    <>
+    <QueryBoundary.Context data={data} isLoading={isLoading} error={error}>
       <QueryBoundary.Error logError={logError}>{errorFallback}</QueryBoundary.Error>
       <QueryBoundary.DataMap {...queryBoundaryDataMapProps} />
-    </>
+    </QueryBoundary.Context>
   );
 }
 

@@ -7,7 +7,9 @@ import createItemQueryBoundary from "src/QueryBoundary/creators/createItemQueryB
 
 export type QueryBoundaryItemWrapperProps<DataType> = Omit<QueryBoundaryErrorProps, "children"> & {
   errorFallback?: ReactNode | ((error: unknown) => ReactNode);
-} & QueryBoundaryDataProps<DataType>;
+} & QueryBoundaryDataProps<DataType> & { data: DataType; isLoading: boolean; error: unknown };
+
+const QueryBoundary = createItemQueryBoundary<any>();
 
 /**
  * An in-line component that deals with state management when fetching data from an API.
@@ -23,13 +25,11 @@ function QueryBoundaryItemWrapper<DataType>({
   data,
   ...queryBoundaryDataProps
 }: QueryBoundaryItemWrapperProps<DataType>) {
-  const QueryBoundary = createItemQueryBoundary({ query: { isLoading, error, data } });
-
   return (
-    <>
+    <QueryBoundary.Context data={data} isLoading={isLoading} error={error}>
       <QueryBoundary.Error logError={logError}>{errorFallback}</QueryBoundary.Error>
       <QueryBoundary.Data {...queryBoundaryDataProps} />
-    </>
+    </QueryBoundary.Context>
   );
 }
 

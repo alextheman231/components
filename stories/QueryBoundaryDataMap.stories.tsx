@@ -39,14 +39,12 @@ const meta: Meta<DemoProps> = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+const QueryBoundary = createListQueryBoundary<DemoItemType>();
+
 export const Main: Story = {
   render: ({ isLoading, error, data }: DemoProps) => {
-    const QueryBoundary = createListQueryBoundary({
-      query: { isLoading, error, data },
-    });
-
     return (
-      <>
+      <QueryBoundary.Context data={data} isLoading={isLoading} error={error}>
         <QueryBoundary.Error />
         <TableContainer>
           <Table>
@@ -94,7 +92,7 @@ export const Main: Story = {
             </TableBody>
           </Table>
         </TableContainer>
-      </>
+      </QueryBoundary.Context>
     );
   },
   args: {

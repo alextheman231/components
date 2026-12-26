@@ -33,14 +33,14 @@ interface Data {
   };
 }
 
+const QueryBoundaryMain = createItemQueryBoundary<Data>();
+
 export const Main: Story = {
   render: ({ isLoading, error, data }) => {
-    const QueryBoundary = createItemQueryBoundary({ query: { isLoading, error, data } });
-
     return (
-      <>
-        <QueryBoundary.Error />
-        <QueryBoundary.Data nullableFallback={<Typography>No data found</Typography>}>
+      <QueryBoundaryMain.Context data={data} isLoading={isLoading} error={error}>
+        <QueryBoundaryMain.Error />
+        <QueryBoundaryMain.Data nullableFallback={<Typography>No data found</Typography>}>
           {(item) => {
             return (
               <TableContainer>
@@ -63,8 +63,8 @@ export const Main: Story = {
               </TableContainer>
             );
           }}
-        </QueryBoundary.Data>
-      </>
+        </QueryBoundaryMain.Data>
+      </QueryBoundaryMain.Context>
     );
   },
   args: {
@@ -82,42 +82,42 @@ export const Main: Story = {
   },
 };
 
+const QueryBoundaryObject = createObjectQueryBoundary<Data>();
+
 export const Object: Story = {
   render: ({ isLoading, error, data }) => {
-    const QueryBoundary = createObjectQueryBoundary({ query: { isLoading, error, data } });
-
     return (
-      <>
-        <QueryBoundary.Error />
+      <QueryBoundaryObject.Context data={data} isLoading={isLoading} error={error}>
+        <QueryBoundaryObject.Error />
         <TableContainer>
           <Table>
             <TableBody>
               <TableRow>
                 <TableCell>Name</TableCell>
                 <TableCell>
-                  <QueryBoundary.Value propertyName="name" />
+                  <QueryBoundaryObject.Value propertyName="name" />
                 </TableCell>
               </TableRow>
               <TableRow>
                 <TableCell>Composer</TableCell>
                 <TableCell>
-                  <QueryBoundary.Value propertyName="composer" />
+                  <QueryBoundaryObject.Value propertyName="composer" />
                 </TableCell>
               </TableRow>
               <TableRow>
                 <TableCell>Duration</TableCell>
                 <TableCell>
-                  <QueryBoundary.Value propertyName="duration">
+                  <QueryBoundaryObject.Value propertyName="duration">
                     {(duration) => {
                       return `${duration.minutes}:${duration.seconds.toString().padStart(2, "0")}`;
                     }}
-                  </QueryBoundary.Value>
+                  </QueryBoundaryObject.Value>
                 </TableCell>
               </TableRow>
             </TableBody>
           </Table>
         </TableContainer>
-      </>
+      </QueryBoundaryObject.Context>
     );
   },
   args: {
