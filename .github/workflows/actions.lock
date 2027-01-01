@@ -17,6 +17,7 @@ workflows:
     '.github/workflows/restrict-alex-up-bot-branches.yml': []
     '.github/workflows/scheduled-patch-release.yml': []
     '.github/workflows/update-dependencies.yml': []
+    '.github/workflows/update-license.yml': []
 dependencies:
     'actions/cache@v6.1.0':
         ref: 'v6.1.0'
